@@ -23,10 +23,25 @@ sudo apt install gcc
 sudo apt install libosmesa6-dev
 sudo apt install python3-pip
 pip install mujoco-py
+```
+4. GUI環境構築  
+[リンク](https://qiita.com/momomo_rimoto/items/51d533ae9529872696ce#wsl2%E3%81%A7GUI%E3%82%92%E4%BD%BF%E3%81%86)
+を参考に、VcXsrvを導入する。
+- ubuntu側
+```
 sudo apt install libgl1-mesa-dev xorg-dev
 ```
+- win側
+  - X Serverの導入。下記リンクからダウンロード。チェックボックスはそのままインストール。
+  https://sourceforge.net/projects/vcxsrv/ 
+  - 起動する。
+注意点として、additional parametersの設定に`-ac`の付与が必要。他の起動時設定の変更は必要ない。
+![image](https://user-images.githubusercontent.com/127618260/224553969-8490e180-9f4f-4637-bc1c-56285ecd6364.png)
 
-4. アクティベーションキーの導入
+
+
+
+5. アクティベーションキーの導入  
 キーが無いと後述の手順でエラーとなる。  
 mujocoインストールディレクトリ`~/.mujoco/mujoco200/bin`以下に`mjkey.txt`格納する。
 [リンク](https://qiita.com/momomo_rimoto/items/2841f1f15d364c2377a1)先
