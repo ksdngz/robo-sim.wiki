@@ -22,6 +22,7 @@ sudo apt update
 sudo apt install gcc
 sudo apt install libosmesa6-dev
 sudo apt install python3-pip
+sudo apt install net-tools
 pip install mujoco-py
 ```
 4. GUI環境構築  
