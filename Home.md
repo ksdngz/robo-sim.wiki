@@ -26,4 +26,13 @@ pip install mujoco-py
 sudo apt install libgl1-mesa-dev xorg-dev
 ```
 
+4. アクティベーションキーの導入
+キーが無いと後述の手順でエラーとなる。  
+mujocoインストールディレクトリ`~/.mujoco`以下に`mjkey.txt`格納する
+```
+curl -O https://www.roboti.us/file/mjkey.txt
+```
+
+
+
 
