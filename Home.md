@@ -34,12 +34,15 @@ sudo apt install libgl1-mesa-dev xorg-dev
 - win側
   - X Serverの導入。下記リンクからダウンロード。チェックボックスはそのままインストール。
   https://sourceforge.net/projects/vcxsrv/ 
-  - 起動する。
-注意点として、additional parametersの設定に`-ac`の付与が必要。他の起動時設定の変更は必要ない。
+  - インストールしたXLaunchを起動する。  
+    - 注意点1.  additional parametersの設定に`-ac`の付与が必要。他の起動時設定の変更は必要ない。
 ![image](https://user-images.githubusercontent.com/127618260/224553969-8490e180-9f4f-4637-bc1c-56285ecd6364.png)
-
-
-
+    - 注意点2.  VcXsrvのファイアウォールを無効化する。`パブリック プロファイル->保護されているネットワーク接続: カスタマイズ`からWSLを外す。
+![image](https://user-images.githubusercontent.com/127618260/224554301-766e0522-41cb-4bc5-9116-d209a2a752af.png)
+  - GUIインストールテスト用に下記を導入する。
+```
+sudo apt install x11-apps
+```
 
 5. アクティベーションキーの導入  
 キーが無いと後述の手順でエラーとなる。  
@@ -61,5 +64,8 @@ MuJoCo Pro version 2.00
 ERROR: could not initialize GLFW
 ```
 
+### Tips
+- wslの再起動
+powershell(管理者権限)から`wsl.exe --shutdown`を実行する
 
 
