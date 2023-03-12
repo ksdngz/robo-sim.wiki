@@ -40,7 +40,7 @@ sudo apt install libgl1-mesa-dev xorg-dev
 ![image](https://user-images.githubusercontent.com/127618260/224553969-8490e180-9f4f-4637-bc1c-56285ecd6364.png)
     - 注意点2.  VcXsrvのファイアウォールを無効化する。`パブリック プロファイル->保護されているネットワーク接続: カスタマイズ`からWSLを外す。
 ![image](https://user-images.githubusercontent.com/127618260/224554301-766e0522-41cb-4bc5-9116-d209a2a752af.png)
-  - GUIインストールテスト用に下記を導入する。
+  - GUIインストールテスト用に下記を導入する。`xeyes`を実行しGUIアプリケーション(目玉)が動くことを確認する
 ```
 sudo apt install x11-apps
 ```
