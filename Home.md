@@ -1,6 +1,10 @@
 Welcome to the robo-sim wiki!
 - [github/mujoco](https://github.com/deepmind/mujoco)
-
+- [mujocopy bootcamp](https://pab47.github.io/mujocopy.html)
+  - tutorialのmainプログラムをビルドするため、GLFW(OpenGL)の導入が必要となる。
+```
+ sudo apt -y install libglfw3-dev
+```
 ## 初期設定
 ### wsl2環境にmujocoとGUI(XSrv)を導入する
 1. [リンク](https://qiita.com/momomo_rimoto/items/2841f1f15d364c2377a1)
