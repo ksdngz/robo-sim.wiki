@@ -1,50 +1,49 @@
 Welcome to the robo-sim wiki!
 - [github/mujoco](https://github.com/deepmind/mujoco)
 - [mujocopy bootcamp](https://pab47.github.io/mujocopy.html)
-  - mujoco 2.2.1が必要。手順に沿って、`run_linux`を叩けば良い。（中身はmakeとバイナリ実行）
+  - mujoco 2.2.1が必要。手順に沿って、`run_linux`を叩けば良い。（中身はmakeとバイナリ実行）  
 [リンク](https://github.com/deepmind/mujoco/releases/download/2.2.1/mujoco-2.2.1-linux-x86_64.tar.gz)
 から解凍後`~/.mujoco`以下に配置。下記コマンドで解凍する。
-```
- tar -zxvf ./mujoco-2.2.1-linux-x86_64.tar.gz
-```
+    ```
+     tar -zxvf ./mujoco-2.2.1-linux-x86_64.tar.gz
+    ```
   - tutorialのmainプログラムをビルドするため、GLFW(OpenGL)の導入が必要となる。
-```
- sudo apt -y install libglfw3-dev
-```
+    ```
+    sudo apt -y install libglfw3-dev
+    ```
 ## 初期設定
 ### wsl2環境にmujocoとGUI(XSrv)を導入する
 1. [リンク](https://qiita.com/momomo_rimoto/items/2841f1f15d364c2377a1)
 を参考に、mujocoをダウンロードし、`.mujoco`に展開する。
-```
-mkdir exp-mujoco && cd exp-mujoco
-wget https://www.roboti.us/download/mujoco200_linux.zip
-unzip mujoco.zip -d /home/{username}/.mujoco
-mv ~/.mujoco/mujoco200_linux/ ~/.mujoco/mujoco200
-rm mujoco200_linux.zip 
-```
+    ```
+    mkdir exp-mujoco && cd exp-mujoco
+    wget https://www.roboti.us/download/mujoco200_linux.zip
+    unzip mujoco.zip -d /home/{username}/.mujoco
+    mv ~/.mujoco/mujoco200_linux/ ~/.mujoco/mujoco200
+    rm mujoco200_linux.zip 
+    ```
+2. 環境変数を追加
+    ```
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/.mujoco/mujoco200/bin
+    ```
 
-1. 環境変数を追加
-```
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/.mujoco/mujoco200/bin
-```
-
-2. 依存ソフトウェアの導入  
+3. 依存ソフトウェアの導入  
 `libosmesa6`が何者か不明だが、リンク手順にしたがって導入する。ついでに、pip, mujoco-pyも導入する。
-```
-sudo apt update
-sudo apt install gcc
-sudo apt install libosmesa6-dev
-sudo apt install python3-pip
-sudo apt install net-tools
-pip install mujoco-py
-```
+    ```
+    sudo apt update
+    sudo apt install gcc
+    sudo apt install libosmesa6-dev
+    sudo apt install python3-pip
+    sudo apt install net-tools
+    pip install mujoco-py
+    ```
 3. GUI環境構築  
 - [リンク](https://qiita.com/momomo_rimoto/items/51d533ae9529872696ce#wsl2%E3%81%A7GUI%E3%82%92%E4%BD%BF%E3%81%86)
 を参考に、VcXsrvを導入する。
   - ubuntu側
-```
-sudo apt install libgl1-mesa-dev xorg-dev
-```
+    ```
+    sudo apt install libgl1-mesa-dev xorg-dev
+    ```
   - win側
     1. X Serverの導入。`https://sourceforge.net/projects/vcxsrv/ `からダウンロード。チェックボックスはそのままインストール。
     2. インストールしたXLaunchを起動する。  
