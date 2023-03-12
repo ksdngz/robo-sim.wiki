@@ -1,6 +1,6 @@
 Welcome to the robo-sim wiki!
 ## 初期設定
-### wsl2環境でのmujoco立ち上げ
+### wsl2環境にmujocoとGUI(XSrv)を導入する
 1. [リンク](https://qiita.com/momomo_rimoto/items/2841f1f15d364c2377a1)
 を参考に、mujocoをダウンロードし、`.mujoco`に展開する。
 ```
@@ -10,12 +10,13 @@ unzip mujoco.zip -d /home/{username}/.mujoco
 mv ~/.mujoco/mujoco200_linux/ ~/.mujoco/mujoco200
 rm mujoco200_linux.zip 
 ```
-2. 環境変数を追加
+
+1. 環境変数を追加
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/.mujoco/mujoco200/bin
 ```
 
-3. 依存ソフトウェアの導入  
+2. 依存ソフトウェアの導入  
 `libosmesa6`が何者か不明だが、リンク手順にしたがって導入する。ついでに、pip, mujoco-pyも導入する。
 ```
 sudo apt update
@@ -25,22 +26,22 @@ sudo apt install python3-pip
 sudo apt install net-tools
 pip install mujoco-py
 ```
-4. GUI環境構築  
-[リンク](https://qiita.com/momomo_rimoto/items/51d533ae9529872696ce#wsl2%E3%81%A7GUI%E3%82%92%E4%BD%BF%E3%81%86)
+3. GUI環境構築  
+- [リンク](https://qiita.com/momomo_rimoto/items/51d533ae9529872696ce#wsl2%E3%81%A7GUI%E3%82%92%E4%BD%BF%E3%81%86)
 を参考に、VcXsrvを導入する。
-- ubuntu側
+  - ubuntu側
 ```
 sudo apt install libgl1-mesa-dev xorg-dev
 ```
-- win側
-  - X Serverの導入。下記リンクからダウンロード。チェックボックスはそのままインストール。
-  https://sourceforge.net/projects/vcxsrv/ 
-  - インストールしたXLaunchを起動する。  
-    - 注意点1.  additional parametersの設定に`-ac`の付与が必要。他の起動時設定の変更は必要ない。
+  - win側
+    1. X Serverの導入。`https://sourceforge.net/projects/vcxsrv/ `からダウンロード。チェックボックスはそのままインストール。
+    2. インストールしたXLaunchを起動する。  
+      - 注意点1.  additional parametersの設定に`-ac`の付与が必要。  他の起動時設定の変更は必要ない。
 ![image](https://user-images.githubusercontent.com/127618260/224553969-8490e180-9f4f-4637-bc1c-56285ecd6364.png)
-    - 注意点2.  VcXsrvのファイアウォールを無効化する。`パブリック プロファイル->保護されているネットワーク接続: カスタマイズ`からWSLを外す。
+      - 注意点2.  
+  VcXsrvのファイアウォールを無効化する。  `パブリック プロファイル->保護されているネットワーク接続: カスタマイズ`からWSLを外す。
 ![image](https://user-images.githubusercontent.com/127618260/224554301-766e0522-41cb-4bc5-9116-d209a2a752af.png)
-  - GUIインストールテスト用に下記を導入する。`xeyes`を実行しGUIアプリケーション(目玉)が動くことを確認する
+    3. GUIインストールテスト用に下記を導入する。`xeyes`を実行しGUIアプリケーション(目玉)が動くことを確認する
 ```
 sudo apt install x11-apps
 ```
@@ -54,12 +55,13 @@ mujocoインストールディレクトリ`~/.mujoco/mujoco200/bin`以下に`mjk
 curl -O https://www.roboti.us/file/mjkey.txt
 ```
 
-5. simulationを起動
+6. simulationを起動
 ```
 cd ~/.mujoco/mujoco200/bin
 ./simulate ../model/humanoid.xml
 ```
-下記エラーが発生した。
+4.の手順がされてない場合、下記エラーが発生した。
+4.のファイアウォール設定と、XServer設定により解決した。
 ```
 MuJoCo Pro version 2.00
 ERROR: could not initialize GLFW
