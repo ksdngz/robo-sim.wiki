@@ -11,13 +11,17 @@ mv ~/.mujoco/mujoco200_linux/ ~/.mujoco/mujoco200
 rm mujoco200_linux.zip 
 ```
 2. 環境変数を追加
+```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/.mujoco/mujoco200/bin
+```
 
-3. その他ソフトウェアの導入
-ビルドに必要そうな下記の導入。`libosmesa6`が何者かは不明。。
+3. 依存ソフトウェアの導入  
+`libosmesa6`が何者か不明だが、リンク手順にしたがって導入する。ついでに、pip, mujoco-pyも導入する。
 ```
 sudo apt update
 sudo apt install gcc
 sudo apt install libosmesa6-dev
+sudo apt install python3-pip
+pip install mujoco-py
 ```
 
