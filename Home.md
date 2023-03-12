@@ -28,11 +28,23 @@ sudo apt install libgl1-mesa-dev xorg-dev
 
 4. アクティベーションキーの導入
 キーが無いと後述の手順でエラーとなる。  
-mujocoインストールディレクトリ`~/.mujoco`以下に`mjkey.txt`格納する
+mujocoインストールディレクトリ`~/.mujoco/mujoco200/bin`以下に`mjkey.txt`格納する。
+[リンク](https://qiita.com/momomo_rimoto/items/2841f1f15d364c2377a1)先
+記載のディレクトリは間違っているようである。
 ```
 curl -O https://www.roboti.us/file/mjkey.txt
 ```
 
+5. simulationを起動
+```
+cd ~/.mujoco/mujoco200/bin
+./simulate ../model/humanoid.xml
+```
+下記エラーが発生した。
+```
+MuJoCo Pro version 2.00
+ERROR: could not initialize GLFW
+```
 
 
 
