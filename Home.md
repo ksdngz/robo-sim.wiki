@@ -23,5 +23,7 @@ sudo apt install gcc
 sudo apt install libosmesa6-dev
 sudo apt install python3-pip
 pip install mujoco-py
+sudo apt install libgl1-mesa-dev xorg-dev
 ```
+
 
