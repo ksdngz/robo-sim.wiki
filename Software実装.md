@@ -1,3 +1,37 @@
+### クラス図
+```mermaid
+classDiagram
+  class IFunc {
+    <<Interface>>
+    + run(int addVal)* bool
+  }
+
+  class FuncHolder {
+    - FUNC func
+    + FuncHolder(FUNC func)
+    + run(int addVal)* bool
+  }
+
+  class IFunctionFunctory {
+    <<Interface>>
+    + create()* ObjectFunctor 
+  }
+
+  class DummyFunctorFunctory {
+    + create()* ObjectFunctor 
+  }
+
+  class DummyFunctor{
+    + DummyFunctor(DummyFunctorParam param) 
+    + operator()(int addVal) bool 
+  }
+
+  IFunc <|.. FuncHolder 
+  IFunctionFunctory <|.. DummyFunctorFunctory 
+  DummyFunctor <.. DummyFunctorFunctory : create
+
+```
+
 ### Functorを使った実装例
 Holderを使用することで、型が抽象化されている。
 
