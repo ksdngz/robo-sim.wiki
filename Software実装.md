@@ -1,5 +1,8 @@
 ### クラス図
 ```mermaid
+---
+title: example
+---
 classDiagram
   class IFunc {
     <<Interface>>
