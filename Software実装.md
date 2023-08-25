@@ -5,7 +5,8 @@ classDiagram
     <<Interface>>
     + run(int addVal)* bool
   }
-
+  note for IFunc "任意関数の基底クラス"
+  
   class FuncHolder {
     - FUNC func
     + FuncHolder(FUNC func)
